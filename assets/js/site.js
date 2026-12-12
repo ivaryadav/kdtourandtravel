@@ -201,6 +201,43 @@
     status.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
   });
 
+  /* ---------- Swipe rails: dots + hint for mobile carousels ---------- */
+  (function () {
+    var mq = window.matchMedia('(max-width: 680px)');
+    document.querySelectorAll('[data-rail]').forEach(function (host) {
+      var sel = host.getAttribute('data-rail');
+      var track = sel ? host.querySelector(sel) : host;
+      if (!track) return;
+      var items = Array.from(track.children);
+      if (items.length < 2) return;
+      var ui = document.createElement('div'); ui.className = 'rail-ui';
+      var dots = document.createElement('div'); dots.className = 'rail-ui__dots';
+      items.forEach(function (item, i) {
+        var d = document.createElement('button'); d.type = 'button'; d.className = 'rail-ui__dot';
+        d.setAttribute('aria-label', 'Show item ' + (i + 1) + ' of ' + items.length);
+        d.addEventListener('click', function () { track.scrollTo({ left: item.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0), behavior: reduceMotion ? 'auto' : 'smooth' }); });
+        dots.appendChild(d);
+      });
+      var hint = document.createElement('span'); hint.className = 'rail-ui__hint';
+      hint.innerHTML = '<span>Swipe</span><svg aria-hidden="true"><use href="#i-arrow"/></svg>';
+      ui.append(dots, hint);
+      host.after(ui);
+      var raf = 0;
+      function update() {
+        raf = 0;
+        if (!mq.matches) return;
+        var left = track.scrollLeft, best = 0, bestD = Infinity;
+        items.forEach(function (it, i) { var d = Math.abs(it.offsetLeft - track.offsetLeft - left - parseFloat(getComputedStyle(track).scrollPaddingLeft || 0)); if (d < bestD) { bestD = d; best = i; } });
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) best = items.length - 1;
+        dots.childNodes.forEach(function (d, i) { d.classList.toggle('is-active', i === best); });
+        hint.style.opacity = best === items.length - 1 ? '0' : '';
+      }
+      track.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+      (mq.addEventListener ? mq.addEventListener('change', update) : mq.addListener(update));
+      update();
+    });
+  })();
+
   /* ---------- Typewriter headline ----------
      Reads whatever text is in the <h1> (any wording, any length, <em> kept),
      splits it into characters that already occupy their final space, so the

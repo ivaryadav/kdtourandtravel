@@ -28,6 +28,7 @@ Modifications for all images: resized, re-compressed, converted to WebP/AVIF; so
 | Fleet | Honda City | Dairokkan9 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2022_Honda_City_ZX_i-VTEC_(India)_front_view_(cropped).jpg) | `assets/img/fleet/city-*` |
 | Fleet | Force Traveller 17 Seater | Yann Forget | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Force_Traveller,_Leh-Manali_Highway.jpg) | `assets/img/fleet/traveller17-*` |
 | Fleet | Force Traveller 26 Seater | Biswarup Ganguly | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Force_Motors_-_Traveller_26_-_Agra_2014-05-14_4222.JPG) | `assets/img/fleet/traveller26-*` |
+| Sightseeing | Bharat Mata Mandir — marble relief map of India | Manuel Menal | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Carte_du_sous-continent_indien_en_marbre,_au_Bharat_Mata_Temple._(6333842249).jpg) | `assets/img/destinations/bharat-mata-*` |
 | CTA | Boats at sunrise on the Ganga, Varanasi | Schwiki | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Boats_at_sunrise_Ganges_River_Varanasi_Uttar_Pradesh_Schwiki.jpg) | `assets/img/hero/sunrise-*` |
 | Hero (desktop) | Stunning Night View of Varanasi Ghats — Yash Rai | Pexels contributor | [Pexels Licence](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/video/stunning-night-view-of-varanasi-ghats-34190524/) | `assets/video/hero-ghats-1600.mp4, assets/img/hero/poster-ghats-*` |
 | Hero (mobile) | Serene Morning Scene at Varanasi Ghats | Pexels contributor | [Pexels Licence](https://www.pexels.com/license/) | [Pexels](https://www.pexels.com/video/serene-morning-scene-at-varanasi-ghats-35572992/) | `assets/video/hero-dawn-mobile.mp4, assets/img/hero/poster-dawn-720.webp` |
@@ -36,7 +37,7 @@ Modifications for all images: resized, re-compressed, converted to WebP/AVIF; so
 
 | Section | Subject | Status | Local file |
 |---|---|---|---|
-| Sightseeing | Bharat Mata Mandir | **Not present in the project folder.** Place the supplied photograph at this exact path; the card shows a branded placeholder until then. | `assets/bharat-mata-mandir.webp` |
+| Sightseeing | Bharat Mata Mandir | Not yet supplied. A licensed Commons photo is used meanwhile (see above). To use your own, replace `assets/img/destinations/bharat-mata-*` and update credits.html. | — |
 
 ## Code
 

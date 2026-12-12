@@ -29,14 +29,13 @@ assets/img/hero/           hero posters + CTA image
 assets/video/              hero-ghats-1600.mp4 (desktop, 2.8 MB), hero-dawn-mobile.mp4 (portrait, 0.55 MB)
 ```
 
-## ⚠️ Before going live
+## Live site
+https://kdtourandtravel.com — hosted on GitHub Pages (repo `ivaryadav/kdtourandtravel`). Push to `main` to update.
 
-1. **Phone / WhatsApp number.** No number was supplied, and none has been invented. Edit `window.KD_CONFIG` near the top of `index.html`:
-   ```js
-   window.KD_CONFIG = { phone: "+91 XXXXXXXXXX", phoneDisplay: "+91 XXXXX XXXXX", whatsapp: "+91 XXXXXXXXXX" };
-   ```
-   This turns on every call button (`tel:`), the WhatsApp buttons, the floating WhatsApp button, the mobile action bar and the footer number. It also makes the booking form send enquiries via WhatsApp. Until it is set, WhatsApp buttons stay hidden, call buttons jump to the contact section, and the booking form shows the prepared enquiry with a "Copy details" button.
-2. **Bharat Mata Mandir photograph.** The photo you supplied was not in the project folder. Save it as `assets/bharat-mata-mandir.webp`. Until then the card shows a branded green placeholder. If you only have a JPG, convert it with `cwebp -q 80 -resize 1200 0 photo.jpg -o assets/bharat-mata-mandir.webp`.
+## Checklist
+
+1. **Phone / WhatsApp:** set to +91 98388 95888 in `window.KD_CONFIG` near the top of `index.html`.
+2. **Bharat Mata Mandir photograph:** a licensed Wikimedia Commons photo (CC BY-SA 2.0, credited on credits.html) is used until your own photo is supplied.
 3. **Business claims carried over from the original page:** "Since 2010", "15+ years of experience", "24×7 assistance". Please confirm them.
 4. **Fares** are unchanged from the original page. Please confirm they are current.
 5. **Booking backend.** Enquiries go through WhatsApp only and are not stored.

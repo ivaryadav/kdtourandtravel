@@ -21,7 +21,7 @@
   /* Contact configuration — add Arvind Singh's verified numbers here to activate
      every Call and WhatsApp button and the booking form's WhatsApp sending.
      Example: { phone: "+91 98XXXXXXXX", phoneDisplay: "+91 98XX XXX XXX", whatsapp: "+91 98XXXXXXXX" } */
-  window.KD_CONFIG = { phone: "", phoneDisplay: "", whatsapp: "" };
+  window.KD_CONFIG = { phone: "+919838895888", phoneDisplay: "+91 98388 95888", whatsapp: "+919838895888" };
 
   (function (d) {
     var r = d.documentElement;
@@ -253,7 +253,8 @@
       </article>
       <article class="place" data-reveal-media>
         <picture>
-          <img src="assets/bharat-mata-mandir.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bharat Mata Mandir, Varanasi" data-fallback>
+          <source type="image/avif" srcset="assets/img/destinations/bharat-mata-640.avif 640w, assets/img/destinations/bharat-mata-1200.avif 1200w" sizes="(max-width: 960px) 50vw, 25vw">
+          <img src="assets/img/destinations/bharat-mata-640.webp" srcset="assets/img/destinations/bharat-mata-640.webp 640w, assets/img/destinations/bharat-mata-1200.webp 1200w" sizes="(max-width: 960px) 50vw, 25vw" width="1200" height="800" loading="lazy" decoding="async" alt="Marble relief map of undivided India inside Bharat Mata Mandir, Varanasi" style="object-position:50% 70%">
         </picture>
         <div class="place__body"><span class="place__num">05</span><h3>Bharat Mata Mandir</h3><p>The temple dedicated to Mother India.</p></div>
       </article>

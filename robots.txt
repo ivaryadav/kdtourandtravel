@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://kdtourandtravel.com/sitemap.xml

@@ -235,7 +235,8 @@ ul{margin:0;padding:0;list-style:none}
 .car:hover .car__media img{transform:scale(1.06)}
 .car__tag{position:absolute;left:14px;top:14px;background:rgba(7,26,20,.78);color:var(--gold-2);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;padding:6px 10px;border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .car__body{display:flex;flex-direction:column;flex:1;padding:22px 22px 24px}
-.car h3{font-size:23px;margin-bottom:16px}
+.car h3{font-size:23px;margin-bottom:6px}
+.car__seats{font-size:14.5px;color:var(--muted);margin-bottom:20px}
 .rates{display:grid;gap:0;margin-bottom:20px}
 .rates div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:15px;color:var(--muted)}
 .rates div:last-child{border-bottom:0}

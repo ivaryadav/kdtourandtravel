@@ -418,7 +418,7 @@
     });
 
     var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
-    var IN = { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' };
+    var IN = function () { return { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' }; };
     gsap.set(lines, { opacity: 1 });
     gsap.set(chars.filter(Boolean), { opacity: 0, y: '0.14em' });
 
@@ -430,7 +430,7 @@
     if (first) tl.call(function () { first.before(caret); }, null, Math.max(0, t - 0.35));
     chars.forEach(function (ch) {
       if (!ch) { t += step * 5; return; }
-      tl.to(ch, IN, t).call(place, [ch], t);
+      tl.to(ch, IN(), t).call(place, [ch], t);
       t += step * (/[.,!?;:]/.test(ch.textContent) ? 3 : 1);
     });
     tl.call(function () { caret.classList.add('is-idle'); }, null, t)
@@ -458,12 +458,14 @@
         var fresh = []; splitInto(next, live, fresh);
         gsap.set(fresh, { opacity: 0, y: '0.14em' });
         live.prepend(caret);
+        var typeTl = gsap.timeline();
         fresh.forEach(function (ch, i) {
-          gsap.to(ch, Object.assign({ delay: i * 0.07, onStart: function () { place(ch); } }, IN));
+          var at = i * step * (i && /[.,!?;:]/.test(fresh[i - 1].textContent) ? 3 : 1);
+          typeTl.to(ch, IN(), at).call(place, [ch], at);
         });
-        gsap.delayedCall(fresh.length * 0.07 + 0.3, function () { caret.classList.add('is-idle'); });
+        typeTl.call(function () { caret.classList.add('is-idle'); }, null, '+=0.1');
       }, null, tt);
-      loop.to({}, { duration: next.length * 0.07 + 0.4 });
+      loop.to({}, { duration: next.length * step + 0.5 });
       if (!visible) loop.pause();
     }
     tl.call(function () { var c = live.querySelectorAll('.tw-char'); if (c.length) c[c.length - 1].after(caret); cycle(); }, null, t + 0.2);

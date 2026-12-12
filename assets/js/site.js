@@ -69,7 +69,6 @@
   /* ---------- Intro ---------- */
   var introSkipped = root.classList.contains('no-intro');
   var introDuration = introSkipped ? 0 : (reduceMotion ? 0.6 : 1.75);
-  try { sessionStorage.setItem('kdIntroSeen', '1'); } catch (e) {}
   if (!introSkipped) {
     setTimeout(function () {
       var intro = document.getElementById('intro');
@@ -247,30 +246,48 @@
     var lines = h1.querySelectorAll('.line__inner');
     if (!lines.length) return;
     h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+
+    // Optional rotating keyword: <span data-rotate="Kashi.|Ayodhya.|…">Kashi.</span>
+    var rot = h1.querySelector('[data-rotate]');
+    var words = rot ? rot.getAttribute('data-rotate').split('|').map(function (w) { return w.trim(); }).filter(Boolean) : [];
+    var live = null;
+    if (rot && words.length > 1) {
+      rot.classList.add('tw-rotate');
+      rot.textContent = '';
+      words.forEach(function (w) { var g = document.createElement('span'); g.className = 'tw-ghost'; g.setAttribute('aria-hidden', 'true'); g.textContent = w; rot.appendChild(g); });
+      live = document.createElement('span'); live.className = 'tw-live'; live.textContent = words[0]; rot.appendChild(live);
+    }
+
+    function splitInto(text, target, list) {
+      text.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { target.appendChild(document.createTextNode(' ')); return; }
+        var word = document.createElement('span'); word.className = 'tw-word';
+        Array.from(part).forEach(function (c) {
+          var ch = document.createElement('span'); ch.className = 'tw-char'; ch.textContent = c;
+          word.appendChild(ch); list.push(ch);
+        });
+        target.appendChild(word);
+      });
+    }
+
     var chars = [];
     lines.forEach(function (line) {
-      var walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      var walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return n.parentNode.closest('.tw-ghost') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; } });
       var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(function (node) {
         var frag = document.createDocumentFragment();
-        node.textContent.split(/(\s+)/).forEach(function (part) {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-          var word = document.createElement('span'); word.className = 'tw-word';
-          Array.from(part).forEach(function (c) {
-            var ch = document.createElement('span'); ch.className = 'tw-char'; ch.textContent = c;
-            word.appendChild(ch); chars.push(ch);
-          });
-          frag.appendChild(word);
-        });
+        splitInto(node.textContent, frag, chars);
         node.parentNode.replaceChild(frag, node);
       });
       chars.push(null); // line break marker -> pause
       line.setAttribute('aria-hidden', 'true');
     });
+
     var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    var IN = { opacity: 1, y: 0, duration: 0.38, ease: 'power2.out' };
     gsap.set(lines, { opacity: 1 });
-    gsap.set(chars.filter(Boolean), { opacity: 0, y: '0.12em', filter: 'blur(6px)' });
+    gsap.set(chars.filter(Boolean), { opacity: 0, y: '0.14em' });
 
     var count = chars.filter(Boolean).length;
     var step = Math.min(0.075, Math.max(0.028, 2.1 / count)); // ~2s total, whatever the length
@@ -278,16 +295,53 @@
     var place = function (el) { el.after(caret); };
     var first = chars[0];
     if (first) tl.call(function () { first.before(caret); }, null, Math.max(0, t - 0.35));
-    chars.forEach(function (ch, i) {
+    chars.forEach(function (ch) {
       if (!ch) { t += step * 5; return; }
-      tl.to(ch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out' }, t)
-        .call(place, [ch], t);
+      tl.to(ch, IN, t).call(place, [ch], t);
       t += step * (/[.,!?;:]/.test(ch.textContent) ? 3 : 1);
     });
     tl.call(function () { caret.classList.add('is-idle'); }, null, t)
-      .to(caret, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: function () { caret.remove(); } }, t + 2.4)
-      .set(chars.filter(Boolean), { clearProps: 'filter,transform' }, t + 0.5);
+      .set(chars.filter(Boolean), { clearProps: 'transform' }, t + 0.5);
+
+    if (!live) {
+      tl.to(caret, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: function () { caret.remove(); } }, t + 2.4);
+      return;
+    }
+
+    // Keyword loop: soft backspace, then type the next word. Paused while the hero is off-screen.
+    var idx = 0, loop = null, visible = true;
+    function cycle() {
+      var old = Array.from(live.querySelectorAll('.tw-char'));
+      var next = words[(idx = (idx + 1) % words.length)];
+      loop = gsap.timeline({ delay: 2.6, onComplete: cycle });
+      loop.call(function () { caret.classList.remove('is-idle'); var last = old[old.length - 1]; if (last) last.after(caret); });
+      old.slice().reverse().forEach(function (ch, i) {
+        loop.to(ch, { opacity: 0, y: '-0.08em', duration: 0.16, ease: 'power1.in', onComplete: function () { ch.before(caret); ch.remove(); } }, 0.12 + i * 0.045);
+      });
+      var tt = 0.12 + old.length * 0.045 + 0.25;
+      loop.call(function () {
+        live.querySelectorAll('.tw-word').forEach(function (w) { w.remove(); });
+        live.textContent = '';
+        var fresh = []; splitInto(next, live, fresh);
+        gsap.set(fresh, { opacity: 0, y: '0.14em' });
+        live.prepend(caret);
+        fresh.forEach(function (ch, i) {
+          gsap.to(ch, Object.assign({ delay: i * 0.07, onStart: function () { place(ch); } }, IN));
+        });
+        gsap.delayedCall(fresh.length * 0.07 + 0.3, function () { caret.classList.add('is-idle'); });
+      }, null, tt);
+      loop.to({}, { duration: next.length * 0.07 + 0.4 });
+      if (!visible) loop.pause();
+    }
+    tl.call(function () { var c = live.querySelectorAll('.tw-char'); if (c.length) c[c.length - 1].after(caret); cycle(); }, null, t + 0.2);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        visible = es[0].isIntersecting;
+        if (loop) visible ? loop.resume() : loop.pause();
+      }).observe(h1);
+    }
   }
+
 
   /* ---------- Motion (GSAP) ---------- */
   var gsap = window.gsap;
@@ -305,6 +359,7 @@
   heroTl
     .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 0)
     .fromTo('.hero [data-hero-fade]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.35)
+    .fromTo('.hero [data-hero-rise]', { y: 14 }, { y: 0, duration: 1.1, ease: 'power3.out' }, 0.3)
     .from('.header__inner', { y: -24, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.2)
     .from('.booking__card', { y: 50, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.7);
 

@@ -1,3 +1,9 @@
+/* Self-hosted fonts (SIL OFL) — variable, latin subset */
+@font-face{font-family:"Playfair Fallback";src:local("Georgia"),local("Noto Serif"),local("Times New Roman");size-adjust:101.8%;ascent-override:106.3%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:"DM Sans Fallback";src:local("Arial"),local("Roboto"),local("Helvetica Neue");size-adjust:105.5%;ascent-override:94%;descent-override:29.4%;line-gap-override:0%}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/dm-sans-latin.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:normal;font-weight:500 700;font-display:swap;src:url(../fonts/playfair-latin.woff2) format("woff2")}
+@font-face{font-family:"Playfair Display";font-style:italic;font-weight:500;font-display:swap;src:url(../fonts/playfair-italic-latin.woff2) format("woff2")}
 /* =========================================================
    KD Tour And Travel — site styles
    Palette: deep forest green · warm ivory · elegant gold
@@ -19,8 +25,8 @@
   --muted:#56645d;
   --line:#ddd2bd;
   --white:#fff;
-  --serif:"Playfair Display",Georgia,"Times New Roman",serif;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --serif:"Playfair Display","Playfair Fallback",Georgia,serif;
+  --sans:"DM Sans","DM Sans Fallback",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1);
   --radius:14px;
   --radius-sm:8px;
@@ -323,7 +329,7 @@ tbody tr:hover{background:var(--ivory)}
 .host__avatar svg{width:40px;height:40px}
 .host__text{display:flex;flex-direction:column;line-height:1.25;padding-right:6px}
 .host__label{font-size:11px;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--gold-2)}
-.host__text strong{font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600}
+.host__text strong{font-family:var(--serif);font-size:19px;font-weight:600}
 .host__phone{font-size:14px;color:rgba(248,243,233,.75)}
 .host__actions{display:flex;gap:8px}
 .host__btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(248,243,233,.1);color:#fff;border:1px solid rgba(248,243,233,.2);transition:transform .3s var(--ease),background .3s}
@@ -343,12 +349,17 @@ tbody tr:hover{background:var(--ivory)}
 .motion [data-reveal-media]{clip-path:inset(0 0 100% 0)}
 .motion .hero .line__inner{opacity:0}
 .tw-word{display:inline-block;white-space:nowrap}
-.tw-char{display:inline-block;will-change:opacity,transform}
+.tw-char{display:inline-block}
+.tw-rotate{display:inline-grid;justify-items:start;vertical-align:top;white-space:nowrap}
+.tw-rotate>*{grid-area:1/1}
+.tw-ghost{visibility:hidden;pointer-events:none}
+.tw-live{white-space:nowrap}
 .tw-caret{display:inline-block;position:relative;width:0;height:.82em;vertical-align:-.04em}
 .tw-caret::after{content:"";position:absolute;left:.06em;top:0;bottom:0;width:.055em;min-width:2px;border-radius:2px;background:var(--gold-2);box-shadow:0 0 12px rgba(201,162,74,.55)}
 .tw-caret.is-idle::after{animation:tw-blink 1.05s ease-in-out infinite}
 @keyframes tw-blink{0%,45%{opacity:1}55%,100%{opacity:.08}}
 .motion .hero [data-hero-fade]{opacity:0;transform:translateY(20px)}
+.motion .hero [data-hero-rise]{transform:translateY(14px)}
 
 /* =========================================================
    Responsive
@@ -492,7 +503,10 @@ tbody tr:hover{background:var(--ivory)}
   .float-cta{display:none}
   .mobile-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:grid;grid-template-columns:repeat(var(--cols,2),1fr);gap:8px;padding:8px;border-radius:999px;background:rgba(9,30,23,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 14px 30px -10px rgba(0,0,0,.55);transform:translateY(130%);transition:transform .5s var(--ease)}
   .mobile-bar.is-visible{transform:none}
-  .mobile-bar .btn{min-height:48px;padding:0 12px;font-size:15px}
+  .mobile-bar{display:flex}
+  .mobile-bar .btn{flex:1 1 0;min-height:50px;padding:0 12px;font-size:15px}
+  .mobile-bar .mobile-bar__wa{flex:0 0 50px;width:50px;padding:0;border-radius:50%;box-shadow:0 8px 18px -8px rgba(31,143,85,.8)}
+  .mobile-bar .mobile-bar__wa svg{width:24px;height:24px}
 }
 @media (max-width:400px){
   .brand__name{font-size:17px}

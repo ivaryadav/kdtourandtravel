@@ -41,7 +41,7 @@ https://kdtourandtravel.com — hosted on GitHub Pages (repo `ivaryadav/kdtouran
 5. **Booking backend.** Enquiries go through WhatsApp only and are not stored.
 
 ## Motion & performance notes
-- The intro plays once per browser session (about 1.7 s, pure CSS) and never blocks scrolling once it fades. It is skipped on repeat visits.
+- The logo intro plays on every page load (about 1.7 s, pure CSS) and never blocks scrolling once it fades.
 - The hero video loads only after the page `load` event, so the poster image is the LCP. Portrait phones get a separate vertical clip. Data-saver and `prefers-reduced-motion` users get the poster only.
 - GSAP is progressive enhancement. If scripts fail, a 3.5 s safety net reveals all content. Reduced-motion users get no scroll animation.
 - All images use `<picture>` with AVIF → WebP fallbacks, `srcset`/`sizes`, explicit dimensions (no layout shift) and lazy loading below the fold.

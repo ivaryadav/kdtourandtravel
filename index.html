@@ -6,14 +6,26 @@
 <title>KD Tour And Travel | Premium Varanasi Taxi & Tour Services</title>
 <meta name="description" content="KD Tour And Travel, Nadesar, Varanasi — taxi rental, airport transfers, Varanasi sightseeing and outstation tours to Ayodhya, Bodhgaya, Vindhyachal, Mathura-Vrindavan, Chunar and Haridwar.">
 <meta name="theme-color" content="#0b231b">
-<meta property="og:title" content="KD Tour And Travel — Varanasi">
-<meta property="og:description" content="Taxi rental, Varanasi sightseeing and outstation tours from Nadesar, Varanasi.">
+<meta property="og:site_name" content="KD Tour And Travel">
+<meta property="og:title" content="KD Tour And Travel | Varanasi Taxi &amp; Tours">
+<meta property="og:locale" content="en_IN">
+<meta property="og:description" content="Taxi rental, airport transfers, Varanasi sightseeing and outstation tours to Ayodhya, Bodhgaya, Vrindavan and more. Call or WhatsApp +91 98388 95888.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://kdtourandtravel.com/assets/img/og-image.jpg">
+<meta property="og:image" content="https://kdtourandtravel.com/assets/img/og-kd-tour-and-travel.jpg">
+<meta property="og:image:secure_url" content="https://kdtourandtravel.com/assets/img/og-kd-tour-and-travel.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="KD Tour And Travel — Varanasi taxi rental, sightseeing and outstation tours">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://kdtourandtravel.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="KD Tour And Travel | Varanasi Taxi &amp; Tours">
+<meta name="twitter:image" content="https://kdtourandtravel.com/assets/img/og-kd-tour-and-travel.jpg">
+<meta name="application-name" content="KD Tour And Travel">
+<meta name="apple-mobile-web-app-title" content="KD Tour And Travel">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/icon-192.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TravelAgency","name":"KD Tour And Travel","url":"https://kdtourandtravel.com/","image":"https://kdtourandtravel.com/assets/img/og-kd-tour-and-travel.jpg","logo":"https://kdtourandtravel.com/assets/img/icon-192.png","telephone":"+91-9838895888","address":{"@type":"PostalAddress","streetAddress":"UG PCF Plaza, Nadesar","addressLocality":"Varanasi","addressRegion":"Uttar Pradesh","postalCode":"221002","addressCountry":"IN"},"areaServed":"Varanasi"}</script>
 <link rel="canonical" href="https://kdtourandtravel.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%230b231b'/%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%23c9a24a' stroke-width='2'/%3E%3Ctext x='32' y='41' font-family='Georgia,serif' font-size='24' font-weight='700' text-anchor='middle' fill='%23f8f3e9'%3EKD%3C/text%3E%3C/svg%3E">
 
@@ -27,21 +39,19 @@
     var r = d.documentElement;
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) r.classList.remove('motion');
-    try { if (sessionStorage.getItem('kdIntroSeen')) r.classList.add('no-intro'); } catch (e) {}
     // Safety net: never leave content hidden if scripts fail to load.
     setTimeout(function () { if (!window.__kdMotion) r.classList.remove('motion'); }, 3500);
   })(document);
 </script>
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap">
+<link rel="preload" href="assets/fonts/playfair-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="assets/img/hero/poster-ghats-1920.webp" media="(min-width: 681px)">
 <link rel="preload" as="image" href="assets/img/hero/poster-dawn-720.webp" media="(max-width: 680px)">
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.min.css">
 <script defer src="assets/vendor/gsap.min.js"></script>
 <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
-<script defer src="assets/js/site.js"></script>
+<script defer src="assets/js/site.min.js"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -128,10 +138,10 @@
     <div class="hero__content">
       <div class="eyebrow eyebrow--light" data-hero-fade>Discover Kashi with comfort</div>
       <h1>
-        <span class="line"><span class="line__inner">Discover Kashi.</span></span>
+        <span class="line"><span class="line__inner">Discover <span data-rotate="Kashi.|Ayodhya.|Sarnath.|Bodhgaya.|Vrindavan.|Haridwar.">Kashi.</span></span></span>
         <span class="line"><span class="line__inner"><em>Travel beautifully.</em></span></span>
       </h1>
-      <p class="hero__lead" data-hero-fade>From the timeless ghats of Varanasi to the sacred streets of Ayodhya, discover North India with comfortable rides and thoughtful local travel support.</p>
+      <p class="hero__lead" data-hero-rise>From the timeless ghats of Varanasi to the sacred streets of Ayodhya, discover North India with comfortable rides and thoughtful local travel support.</p>
       <div class="hero__actions" data-hero-fade>
         <a class="btn btn--gold" href="#booking">Book your ride <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         <a class="btn btn--wa" href="#contact" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp us</a>
@@ -583,7 +593,7 @@
 <a class="float-cta" href="#booking" aria-label="Book a taxi"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 <div class="mobile-bar" aria-label="Quick actions">
   <a class="btn btn--ghost" href="#contact" data-call><svg aria-hidden="true"><use href="#i-phone"/></svg> Call</a>
-  <a class="btn btn--wa" href="#contact" data-wa><svg aria-hidden="true"><use href="#i-wa"/></svg> WhatsApp</a>
+  <a class="btn btn--wa mobile-bar__wa" href="#contact" data-wa aria-label="WhatsApp us"><svg aria-hidden="true"><use href="#i-wa"/></svg></a>
   <a class="btn btn--gold" href="#booking">Book now</a>
 </div>
 </body>

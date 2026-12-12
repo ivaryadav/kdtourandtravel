@@ -67,6 +67,11 @@
 <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16v-3.5L6 8h12l2 4.5V16M3.5 16h17M7 16v2M17 16v2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="13" r=".9" fill="currentColor"/><circle cx="16.5" cy="13" r=".9" fill="currentColor"/></symbol>
 <symbol id="i-rupee" viewBox="0 0 24 24"><path d="M7 5h10M7 9h10M9 5c3.6 0 5 1.6 5 3.6S12.4 12 9 12H8l7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M8 4v15M8 4L4.5 7.5M8 4l3.5 3.5M16 20V5M16 20l-3.5-3.5M16 20l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 17.5h16M5 15l-1.5-8 5 4 3.5-6 3.5 6 5-4L19 15H5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
 <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 3.5h2.6l1.4 4.2-2 1.4a12.5 12.5 0 006.3 6.3l1.4-2 4.2 1.4v2.6A2.1 2.1 0 0118.4 20 15.9 15.9 0 014 5.6a2.1 2.1 0 012.6-2.1z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.2A9.7 9.7 0 003.6 16.8L2.3 21.7l5-1.3A9.7 9.7 0 1012 2.2zm0 17.7a8 8 0 01-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1112 19.9zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 00-.6.3 2.7 2.7 0 00-.8 2 4.7 4.7 0 001 2.5 10.7 10.7 0 004.1 3.6c1.5.7 2.1.7 2.9.6a2.4 2.4 0 001.6-1.1 2 2 0 00.1-1.1c0-.1-.2-.2-.4-.3z"/></symbol>
@@ -168,17 +173,71 @@
       </div>
       <div class="booking__grid">
         <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" placeholder="Enter your name" required></div>
-        <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s]{10,15}" placeholder="Your phone number" required></div>
-        <div class="field"><label for="f-pickup">Pickup location</label><input id="f-pickup" name="pickup" placeholder="Where should we pick you up?" required></div>
-        <div class="field"><label for="f-drop">Drop location</label><input id="f-drop" name="drop" placeholder="Where are you going?" required></div>
-        <div class="field"><label for="f-date">Travel date</label><input id="f-date" name="date" type="date" required></div>
-        <div class="field"><label for="f-time">Pickup time</label><input id="f-time" name="time" type="time"></div>
-        <div class="field"><label for="f-pax">Passengers</label>
-          <select id="f-pax" name="passengers"><option>1 Passenger</option><option>2 Passengers</option><option>3 Passengers</option><option>4 Passengers</option><option>5 Passengers</option><option>6–12 Passengers</option><option>13–17 Passengers</option><option>18–26 Passengers</option></select></div>
-        <div class="field"><label for="f-vehicle">Vehicle preference</label>
-          <select id="f-vehicle" name="vehicle">
-            <option>Any suitable vehicle</option><option>Swift Dzire</option><option>Ertiga / Tavera</option><option>Cruiser 13 Seater</option><option>Toyota Innova</option><option>Innova Crysta</option><option>Honda City</option><option>Force Traveller 17 Seater</option><option>Force Traveller 26 Seater</option>
-          </select></div>
+        <div class="field"><label for="f-phone">Mobile number</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" pattern="[0-9+\-\s]{10,15}" placeholder="10-digit mobile number" required></div>
+        <div class="field field--route">
+          <label for="f-pickup">Pickup &amp; drop</label>
+          <div class="route">
+            <span class="route__rail" aria-hidden="true"><i></i><b></b><i></i></span>
+            <input id="f-pickup" name="pickup" placeholder="Pickup location" aria-label="Pickup location" autocomplete="off" required>
+            <span class="route__sep" aria-hidden="true"><svg><use href="#i-arrow"/></svg></span>
+            <input id="f-drop" name="drop" placeholder="Drop location" aria-label="Drop location" autocomplete="off" required>
+            <button class="route__swap" type="button" aria-label="Swap pickup and drop"><svg aria-hidden="true"><use href="#i-swap"/></svg></button>
+          </div>
+        </div>
+        <div class="field field--date">
+          <label for="f-date">Travel date</label>
+          <div class="datebox">
+            <span class="datebox__icon" aria-hidden="true"><svg><use href="#i-calendar"/></svg></span>
+            <span class="datebox__text" data-date-text>Choose a date</span>
+            <input id="f-date" name="date" type="date" required>
+          </div>
+          <div class="chips" role="group" aria-label="Quick date">
+            <button type="button" class="chip" data-day="0">Today</button>
+            <button type="button" class="chip" data-day="1">Tomorrow</button>
+            <button type="button" class="chip" data-day="2">Day after</button>
+          </div>
+        </div>
+        <div class="field field--desk"><label for="f-time">Pickup time</label><input id="f-time" name="time" type="time"></div>
+        <div class="field field--desk">
+          <span class="field__label" id="pax-label">Passengers</span>
+          <div class="stepper" role="group" aria-labelledby="pax-label">
+            <button type="button" class="stepper__btn" data-step="-1" aria-label="Fewer passengers">−</button>
+            <output class="stepper__value" aria-live="polite"><b data-pax>2</b> <span data-pax-word>Passengers</span></output>
+            <button type="button" class="stepper__btn" data-step="1" aria-label="More passengers">+</button>
+            <input type="hidden" name="passengers" value="2 Passengers">
+          </div>
+        </div>
+        <div class="field field--vehicle">
+          <label for="f-vehicle-btn">Vehicle type</label>
+          <select id="f-vehicle" name="vehicle" class="vpick__native" tabindex="-1" aria-hidden="true">
+            <option value="Any suitable vehicle" data-seats="We'll suggest the best fit" data-group="Recommended">Any suitable vehicle</option>
+            <optgroup label="Sedans">
+              <option data-seats="4 seats" data-img="dzire">Swift Dzire</option>
+              <option data-seats="4 seats" data-img="city">Honda City</option>
+            </optgroup>
+            <optgroup label="SUVs &amp; MPVs">
+              <option data-seats="6–7 seats" data-img="ertiga">Ertiga / Tavera</option>
+              <option data-seats="7 seats" data-img="innova">Toyota Innova</option>
+              <option data-seats="7 seats" data-img="crysta">Innova Crysta</option>
+              <option data-seats="13 seats" data-img="cruiser">Cruiser 13 Seater</option>
+            </optgroup>
+            <optgroup label="Tempo Travellers">
+              <option data-seats="17 seats" data-img="traveller17">Force Traveller 17 Seater</option>
+              <option data-seats="26 seats" data-img="traveller26">Force Traveller 26 Seater</option>
+            </optgroup>
+            <optgroup label="Luxury · on request">
+              <option data-seats="4 seats · on request" data-lux>BMW 5 Series</option>
+              <option data-seats="4 seats · on request" data-lux>Mercedes-Benz E-Class</option>
+              <option data-seats="4 seats · on request" data-lux>Audi A6</option>
+              <option data-seats="7 seats · on request" data-lux>Toyota Fortuner</option>
+            </optgroup>
+          </select>
+          <button type="button" class="vpick" id="f-vehicle-btn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="vpick__thumb" data-vthumb aria-hidden="true"></span>
+            <span class="vpick__text"><b data-vname>Any suitable vehicle</b><small data-vseats>We'll suggest the best fit</small></span>
+            <svg class="vpick__chev" aria-hidden="true"><use href="#i-chev"/></svg>
+          </button>
+        </div>
       </div>
       <div class="booking__foot">
         <small>We'll confirm availability, final fare and pickup details with you before your journey.</small>

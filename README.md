@@ -40,6 +40,11 @@ https://kdtourandtravel.com — hosted on GitHub Pages (repo `ivaryadav/kdtouran
 4. **Fares** are unchanged from the original page. Please confirm they are current.
 5. **Booking backend.** Enquiries go through WhatsApp only and are not stored.
 
+## Booking form
+- Mobile shows only Name, Mobile, Pickup & drop, Travel date and Vehicle type; desktop adds Pickup time and Passengers.
+- Vehicle options (including the Luxury · on request group) live in the hidden `<select id="f-vehicle">` in `index.html`; the picker is built from it, so edit options there. `data-seats` sets the subtitle, `data-img` the fleet photo, `data-lux` the luxury style.
+- Luxury vehicles have no listed fare — confirm availability and pricing before offering them.
+
 ## Motion & performance notes
 - The logo intro plays on every page load (about 1.7 s, pure CSS) and never blocks scrolling once it fades.
 - The hero video loads only after the page `load` event, so the poster image is the LCP. Portrait phones get a separate vertical clip. Data-saver and `prefers-reduced-motion` users get the poster only.

@@ -148,35 +148,168 @@
   var now = new Date();
   dateInput.min = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().split('T')[0];
 
-  // "Book this vehicle" buttons prefill the vehicle select
+  var vehicleSelect = form.querySelector('select[name="vehicle"]');
+  var isoDay = function (offset) { var d = new Date(); d.setDate(d.getDate() + offset); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0]; };
+
+  /* ---- Travel date: friendly label + quick chips + native picker ---- */
+  var dateText = form.querySelector('[data-date-text]');
+  var chips = form.querySelectorAll('.chip[data-day]');
+  function syncDate() {
+    var v = dateInput.value;
+    chips.forEach(function (c) { c.classList.toggle('is-active', v && v === isoDay(+c.getAttribute('data-day'))); });
+    dateText.parentNode.classList.toggle('has-value', !!v);
+    if (!v) { dateText.textContent = 'Choose a date'; return; }
+    var d = new Date(v + 'T00:00:00');
+    var rel = v === isoDay(0) ? 'Today · ' : v === isoDay(1) ? 'Tomorrow · ' : '';
+    var parts = [d.toLocaleDateString('en-IN', { weekday: 'short' }), d.getDate(), d.toLocaleDateString('en-IN', { month: 'short' })];
+    if (d.getFullYear() !== new Date().getFullYear()) parts.push(d.getFullYear());
+    dateText.textContent = rel + parts.join(' ');
+  }
+  chips.forEach(function (c) { c.addEventListener('click', function () { dateInput.value = isoDay(+c.getAttribute('data-day')); syncDate(); }); });
+  dateInput.addEventListener('change', syncDate);
+  dateInput.addEventListener('input', syncDate);
+  dateInput.addEventListener('click', function () { try { dateInput.showPicker(); } catch (e) {} });
+  syncDate();
+
+  /* ---- Pickup ⇄ drop swap ---- */
+  var pickup = form.querySelector('input[name="pickup"]'), drop = form.querySelector('input[name="drop"]');
+  var swapBtn = form.querySelector('.route__swap');
+  if (swapBtn) swapBtn.addEventListener('click', function () {
+    var t = pickup.value; pickup.value = drop.value; drop.value = t;
+    swapBtn.classList.remove('is-spun'); void swapBtn.offsetWidth; swapBtn.classList.add('is-spun');
+  });
+
+  /* ---- Passenger stepper (desktop) ---- */
+  var paxInput = form.querySelector('input[name="passengers"]');
+  var paxNum = form.querySelector('[data-pax]'), paxWord = form.querySelector('[data-pax-word]');
+  var pax = 2;
+  function setPax(n) {
+    pax = Math.max(1, Math.min(26, n));
+    paxNum.textContent = pax; paxWord.textContent = pax === 1 ? 'Passenger' : 'Passengers';
+    paxInput.value = pax + ' ' + paxWord.textContent;
+    form.querySelector('[data-step="-1"]').disabled = pax <= 1;
+    form.querySelector('[data-step="1"]').disabled = pax >= 26;
+  }
+  form.querySelectorAll('[data-step]').forEach(function (b) { b.addEventListener('click', function () { setPax(pax + +b.getAttribute('data-step')); }); });
+  if (paxInput) setPax(2);
+
+  /* ---- Vehicle picker: bottom sheet on phones, popover on desktop ---- */
+  var vBtn = document.getElementById('f-vehicle-btn');
+  var vName = form.querySelector('[data-vname]'), vSeats = form.querySelector('[data-vseats]'), vThumb = form.querySelector('[data-vthumb]');
+  var thumbHTML = function (opt) {
+    if (opt.dataset.img) return '<img src="assets/img/fleet/' + opt.dataset.img + '-560.webp" alt="" width="64" height="44" loading="lazy" decoding="async">';
+    return '<svg aria-hidden="true"><use href="#' + (opt.hasAttribute('data-lux') ? 'i-crown' : 'i-car') + '"/></svg>';
+  };
+  function syncVehicle() {
+    var opt = vehicleSelect.selectedOptions[0];
+    vName.textContent = opt.value; vSeats.textContent = opt.dataset.seats || '';
+    vThumb.innerHTML = thumbHTML(opt);
+    vThumb.classList.toggle('is-lux', opt.hasAttribute('data-lux'));
+  }
+  var sheet = document.createElement('div');
+  sheet.className = 'vsheet'; sheet.hidden = true;
+  sheet.innerHTML = '<div class="vsheet__backdrop" data-close></div><div class="vsheet__panel" role="dialog" aria-modal="true" aria-labelledby="vsheet-title"><div class="vsheet__grip" aria-hidden="true"></div><div class="vsheet__head"><h3 id="vsheet-title">Choose your vehicle</h3><button type="button" class="vsheet__close" data-close aria-label="Close">×</button></div><div class="vsheet__list" role="listbox" aria-labelledby="vsheet-title" tabindex="-1"></div></div>';
+  document.body.appendChild(sheet);
+  var list = sheet.querySelector('.vsheet__list');
+  var optEls = [];
+  Array.from(vehicleSelect.children).forEach(function (node) {
+    var opts = node.tagName === 'OPTGROUP' ? Array.from(node.children) : [node];
+    var label = node.tagName === 'OPTGROUP' ? node.label : node.dataset.group;
+    if (label) { var g = document.createElement('div'); g.className = 'vsheet__group'; g.textContent = label; list.appendChild(g); }
+    opts.forEach(function (opt) {
+      var el = document.createElement('div');
+      el.className = 'vopt' + (opt.hasAttribute('data-lux') ? ' vopt--lux' : '');
+      el.setAttribute('role', 'option'); el.tabIndex = -1; el.dataset.value = opt.value;
+      el.innerHTML = '<span class="vopt__thumb">' + thumbHTML(opt) + '</span><span class="vopt__text"><b></b><small></small></span><svg class="vopt__check" aria-hidden="true"><use href="#i-check"/></svg>';
+      el.querySelector('b').textContent = opt.value; el.querySelector('small').textContent = opt.dataset.seats || '';
+      el.addEventListener('click', function () { choose(opt.value); });
+      list.appendChild(el); optEls.push(el);
+    });
+  });
+  var mqSheet = window.matchMedia('(max-width: 680px)');
+  function openSheet() {
+    optEls.forEach(function (el) { el.setAttribute('aria-selected', el.dataset.value === vehicleSelect.value); });
+    sheet.hidden = false;
+    sheet.classList.toggle('is-popover', !mqSheet.matches);
+    if (!mqSheet.matches) {
+      var r = vBtn.getBoundingClientRect();
+      var panel = sheet.querySelector('.vsheet__panel');
+      var below = window.innerHeight - r.bottom - 16;
+      panel.style.width = Math.max(r.width, 340) + 'px';
+      var pw = Math.max(r.width, 340);
+      panel.style.left = Math.max(16, Math.min(r.right - pw, window.innerWidth - pw - 16)) + 'px';
+      if (below > 240 || below > r.top) { panel.style.top = (r.bottom + 8) + 'px'; panel.style.bottom = 'auto'; panel.style.maxHeight = Math.min(460, below) + 'px'; }
+      else { panel.style.top = 'auto'; panel.style.bottom = (window.innerHeight - r.top + 8) + 'px'; panel.style.maxHeight = Math.min(460, r.top - 16) + 'px'; }
+    } else {
+      sheet.querySelector('.vsheet__panel').removeAttribute('style');
+      root.classList.add('sheet-open');
+    }
+    requestAnimationFrame(function () { sheet.classList.add('is-open'); });
+    vBtn.setAttribute('aria-expanded', 'true');
+    var cur = optEls.find(function (el) { return el.dataset.value === vehicleSelect.value; }) || optEls[0];
+    setTimeout(function () { cur.focus({ preventScroll: true }); cur.scrollIntoView({ block: 'nearest' }); }, mqSheet.matches ? 260 : 30);
+  }
+  function closeSheet(refocus) {
+    if (sheet.hidden) return;
+    sheet.classList.remove('is-open');
+    root.classList.remove('sheet-open');
+    vBtn.setAttribute('aria-expanded', 'false');
+    setTimeout(function () { sheet.hidden = true; }, reduceMotion ? 0 : 280);
+    if (refocus !== false) vBtn.focus({ preventScroll: true });
+  }
+  function choose(value) {
+    vehicleSelect.value = value; syncVehicle();
+    vBtn.classList.remove('is-picked'); void vBtn.offsetWidth; vBtn.classList.add('is-picked');
+    closeSheet();
+  }
+  vBtn.addEventListener('click', function () { sheet.hidden ? openSheet() : closeSheet(); });
+  sheet.addEventListener('click', function (e) { if (e.target.closest('[data-close]')) closeSheet(); });
+  sheet.addEventListener('keydown', function (e) {
+    var i = optEls.indexOf(document.activeElement);
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
+    else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); var n = optEls[Math.max(0, Math.min(optEls.length - 1, (i < 0 ? 0 : i + (e.key === 'ArrowDown' ? 1 : -1))))]; n.focus(); n.scrollIntoView({ block: 'nearest' }); }
+    else if ((e.key === 'Enter' || e.key === ' ') && i >= 0) { e.preventDefault(); choose(optEls[i].dataset.value); }
+    else if (e.key === 'Tab') { e.preventDefault(); }
+  });
+  window.addEventListener('resize', function () { if (!sheet.hidden && !mqSheet.matches) closeSheet(false); });
+  window.addEventListener('scroll', function () { if (!sheet.hidden && !mqSheet.matches) closeSheet(false); }, { passive: true });
+  // swipe down to dismiss on phones
+  (function () {
+    var panel = sheet.querySelector('.vsheet__panel'), y0 = null, dy = 0;
+    panel.addEventListener('touchstart', function (e) { if (list.scrollTop > 0 && !e.target.closest('.vsheet__head,.vsheet__grip')) return; y0 = e.touches[0].clientY; dy = 0; }, { passive: true });
+    panel.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); panel.style.transform = 'translateY(' + dy + 'px)'; panel.style.transition = 'none'; }, { passive: true });
+    panel.addEventListener('touchend', function () { if (y0 === null) return; panel.style.transition = ''; panel.style.transform = ''; if (dy > 90) closeSheet(); y0 = null; });
+  })();
+  vehicleSelect.addEventListener('change', syncVehicle);
+  syncVehicle();
+
+  // "Book this vehicle" buttons prefill the vehicle picker
   document.querySelectorAll('[data-vehicle]').forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var sel = form.querySelector('select[name="vehicle"]');
-      sel.value = btn.getAttribute('data-vehicle');
+      vehicleSelect.value = btn.getAttribute('data-vehicle'); syncVehicle();
       setTimeout(function () { form.querySelector('input[name="name"]').focus({ preventScroll: true }); }, 700);
     });
   });
   document.querySelectorAll('[data-destination]').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      form.querySelector('input[name="drop"]').value = btn.getAttribute('data-destination');
-    });
+    btn.addEventListener('click', function () { drop.value = btn.getAttribute('data-destination'); });
   });
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!form.checkValidity()) { form.reportValidity(); return; }
     var d = Object.fromEntries(new FormData(form).entries());
+    var deskFields = !!form.querySelector('.field--desk').offsetParent;
     var msg = [
       'Hello KD Tour And Travel, I would like to enquire about a taxi booking.',
       'Name: ' + d.name,
       'Mobile: ' + d.phone,
       'Pickup: ' + d.pickup,
       'Drop: ' + d.drop,
-      'Date: ' + d.date,
-      'Time: ' + (d.time || 'Not specified'),
-      'Passengers: ' + d.passengers,
+      'Date: ' + new Date(d.date + 'T00:00:00').toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }),
+      deskFields ? 'Time: ' + (d.time || 'Not specified') : null,
+      deskFields ? 'Passengers: ' + d.passengers : null,
       'Vehicle: ' + d.vehicle
-    ].join('\n');
+    ].filter(Boolean).join('\n');
 
     if (whatsapp) {
       window.open(waLink(msg), '_blank', 'noopener');

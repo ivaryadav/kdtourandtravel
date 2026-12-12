@@ -201,6 +201,57 @@
     status.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
   });
 
+  /* ---------- Typewriter headline ----------
+     Reads whatever text is in the <h1> (any wording, any length, <em> kept),
+     splits it into characters that already occupy their final space, so the
+     layout never shifts or re-wraps while typing. Speed scales with length. */
+  function typeHeadline(h1, tl, at) {
+    if (!h1) return;
+    var lines = h1.querySelectorAll('.line__inner');
+    if (!lines.length) return;
+    h1.setAttribute('aria-label', h1.textContent.replace(/\s+/g, ' ').trim());
+    var chars = [];
+    lines.forEach(function (line) {
+      var walker = document.createTreeWalker(line, NodeFilter.SHOW_TEXT);
+      var nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        var frag = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          var word = document.createElement('span'); word.className = 'tw-word';
+          Array.from(part).forEach(function (c) {
+            var ch = document.createElement('span'); ch.className = 'tw-char'; ch.textContent = c;
+            word.appendChild(ch); chars.push(ch);
+          });
+          frag.appendChild(word);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+      chars.push(null); // line break marker -> pause
+      line.setAttribute('aria-hidden', 'true');
+    });
+    var caret = document.createElement('span'); caret.className = 'tw-caret'; caret.setAttribute('aria-hidden', 'true');
+    gsap.set(lines, { opacity: 1 });
+    gsap.set(chars.filter(Boolean), { opacity: 0, y: '0.12em', filter: 'blur(6px)' });
+
+    var count = chars.filter(Boolean).length;
+    var step = Math.min(0.075, Math.max(0.028, 2.1 / count)); // ~2s total, whatever the length
+    var t = at;
+    var place = function (el) { el.after(caret); };
+    var first = chars[0];
+    if (first) tl.call(function () { first.before(caret); }, null, Math.max(0, t - 0.35));
+    chars.forEach(function (ch, i) {
+      if (!ch) { t += step * 5; return; }
+      tl.to(ch, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.42, ease: 'power2.out' }, t)
+        .call(place, [ch], t);
+      t += step * (/[.,!?;:]/.test(ch.textContent) ? 3 : 1);
+    });
+    tl.call(function () { caret.classList.add('is-idle'); }, null, t)
+      .to(caret, { opacity: 0, duration: 0.6, ease: 'power1.out', onComplete: function () { caret.remove(); } }, t + 2.4)
+      .set(chars.filter(Boolean), { clearProps: 'filter,transform' }, t + 0.5);
+  }
+
   /* ---------- Motion (GSAP) ---------- */
   var gsap = window.gsap;
   var ST = window.ScrollTrigger;
@@ -216,10 +267,11 @@
   var heroTl = gsap.timeline({ delay: introSkipped ? 0.1 : introDuration - 0.15 });
   heroTl
     .fromTo('.hero__media', { scale: 1.14 }, { scale: 1, duration: 2.4, ease: 'power2.out' }, 0)
-    .fromTo('.hero .line__inner', { yPercent: 110 }, { yPercent: 0, y: 0, duration: 1.15, stagger: 0.12, ease: 'expo.out' }, 0.1)
-    .fromTo('.hero [data-hero-fade]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.1 }, 0.45)
+    .fromTo('.hero [data-hero-fade]', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.35)
     .from('.header__inner', { y: -24, opacity: 0, duration: 0.9, clearProps: 'transform,opacity' }, 0.2)
     .from('.booking__card', { y: 50, opacity: 0, duration: 1, clearProps: 'transform,opacity' }, 0.7);
+
+  typeHeadline(document.querySelector('.hero h1'), heroTl, 0.15);
 
   // Hero parallax on scroll
   gsap.to('.hero__media', { yPercent: 16, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });

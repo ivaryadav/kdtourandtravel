@@ -312,7 +312,13 @@ tbody tr:hover{background:var(--ivory)}
 .motion [data-reveal]{opacity:0;transform:translateY(36px)}
 .motion [data-reveal="fade"]{transform:none}
 .motion [data-reveal-media]{clip-path:inset(0 0 100% 0)}
-.motion .hero .line__inner{transform:translateY(110%)}
+.motion .hero .line__inner{opacity:0}
+.tw-word{display:inline-block;white-space:nowrap}
+.tw-char{display:inline-block;will-change:opacity,transform}
+.tw-caret{display:inline-block;position:relative;width:0;height:.82em;vertical-align:-.04em}
+.tw-caret::after{content:"";position:absolute;left:.06em;top:0;bottom:0;width:.055em;min-width:2px;border-radius:2px;background:var(--gold-2);box-shadow:0 0 12px rgba(201,162,74,.55)}
+.tw-caret.is-idle::after{animation:tw-blink 1.05s ease-in-out infinite}
+@keyframes tw-blink{0%,45%{opacity:1}55%,100%{opacity:.08}}
 .motion .hero [data-hero-fade]{opacity:0;transform:translateY(20px)}
 
 /* =========================================================
